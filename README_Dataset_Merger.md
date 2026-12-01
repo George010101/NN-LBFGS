@@ -1,12 +1,15 @@
 # Dataset Merger: Combining Intrusion-Detection Files for NN-LBFGS
+
 A small Google Colab script that uploads several data files (for example, the daily CSV files of the CICIDS2017 dataset), merges them into one table, and saves the result as a single CSV. The merged file is the input for the NN-LBFGS classifier.
 
 ## Publication
+
 This tool is part of the experimental pipeline of the NN-LBFGS paper:
 
 > George Thamer Francis, Abdulrahman Gashut, Mohanad Alayedi, and Malek Malkawi, "[Paper title]," *[Venue]*, 2026. [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11456054)
 
 ## Please Cite Us
+
 If you reuse this code or any part of this pipeline in your research, teaching, or applications, **please cite both the paper and this repository**. See the [Citation](#citation) section for ready-to-use BibTeX.
 
 ## What the Script Does
@@ -21,6 +24,7 @@ If you reuse this code or any part of this pipeline in your research, teaching, 
 | 6 | Saves the result as `CICIDS2017_ALL_Combined_With_Normal_Data.csv` |
 
 ### Supported file types
+
 | Extension | Reader |
 |---|---|
 | `.csv` | `pd.read_csv` |
@@ -31,12 +35,13 @@ If you reuse this code or any part of this pipeline in your research, teaching, 
 A file that fails to load is reported and skipped, and the remaining files are still merged. If no file loads, nothing is saved.
 
 ## Requirements
+
 - A Google account and [Google Colab](https://colab.research.google.com/). The script uses `google.colab.files`, so it **only runs in Colab**.
 - Python libraries: `pandas` and `numpy` (preinstalled in Colab). `openpyxl` and `xlrd` are needed only for Excel files.
 - `os`, `matplotlib` and `seaborn` are imported but not used by the merger.
-- Despite the comment at the top of the script, it does **not** install PyCaret. Add `!pip install pycaret` in a separate cell if your later steps need it.
 
 ## Usage
+
 1. Open a new Colab notebook.
 2. Paste the merger script into the first cell and run it.
 3. Click **Choose files** when prompted and select all files to merge (for example, all CICIDS2017 daily CSVs).
@@ -45,6 +50,7 @@ A file that fails to load is reported and skipped, and the remaining files are s
 6. Upload that CSV to the NN-LBFGS Streamlit app.
 
 ## Output
+
 | Item | Description |
 |---|---|
 | File name | `CICIDS2017_ALL_Combined_With_Normal_Data.csv` (change it in the script for other data) |
@@ -53,6 +59,7 @@ A file that fails to load is reported and skipped, and the remaining files are s
 | Index | Not saved (`index=False`) |
 
 ## Connection to the NN-LBFGS Classifier
+
 The classifier selects columns by **position**, so the merged file's layout matters:
 
 - The label column must come right before `source_file`. The merger appends `source_file` as the last column, which is why the classifier drops it.
@@ -62,6 +69,7 @@ The classifier selects columns by **position**, so the merged file's layout matt
 ## Using the Merger Safely on Other Applications
 
 ### Column consistency
+
 | Risk | What to do |
 |---|---|
 | Files with different column names (including stray spaces or different capitalisation) are not aligned. Pandas creates extra columns filled with `NaN` | Print `df.columns` for each file and compare them before merging. Strip whitespace with `df.columns = df.columns.str.strip()` |
@@ -69,6 +77,7 @@ The classifier selects columns by **position**, so the merged file's layout matt
 | The `source_file` column already exists in an input file | It will be overwritten. Rename the existing column first |
 
 ### Data quality
+
 | Risk | What to do |
 |---|---|
 | `NaN` and `±inf` values (common in flow-based data) | Clean them before scaling or training |
@@ -83,6 +92,7 @@ The classifier selects columns by **position**, so the merged file's layout matt
 - For time-based or flow-based data, a random split can put near-duplicate flows in both train and test. Consider a time-based or group-based split.
 
 ### Size and privacy
+
 - Colab uploads are kept in memory and in the session's temporary storage. Large files such as the full CICIDS2017 (several GB) may exhaust Colab's RAM. Upload fewer files or read them in chunks.
 - Uploaded files disappear when the Colab session ends. Download the merged CSV before closing it.
 - Intrusion datasets can contain IP addresses or other sensitive fields. Follow the dataset's license and your institution's data policy, and don't upload data you aren't permitted to share.
